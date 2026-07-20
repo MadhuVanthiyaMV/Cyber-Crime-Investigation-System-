@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>IP Address Investigation</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+<a href="/">Home</a>
+<a href="/dashboard">Dashboard</a>
+<a href="/complaint">Complaint</a>
+<a href="/ip">IP Analysis</a>
+
+</nav>
+
+<div class="container">
+
+<h1>IP Address Investigation</h1>
+
+<form method="POST">
+
+<label>Enter IP Address</label>
+
+<input type="text" name="ip" placeholder="192.168.1.10" required>
+
+<br><br>
+
+<button type="submit">Analyze</button>
+
+</form>
+
+<br>
+
+{% if result %}
+
+<table border="1" cellpadding="10">
+
+<tr>
+<th>IP Address</th>
+<td>{{ result.ip }}</td>
+</tr>
+
+<tr>
+<th>Country</th>
+<td>{{ result.country }}</td>
+</tr>
+
+<tr>
+<th>State</th>
+<td>{{ result.state }}</td>
+</tr>
+
+<tr>
+<th>City</th>
+<td>{{ result.city }}</td>
+</tr>
+
+<tr>
+<th>ISP</th>
+<td>{{ result.isp }}</td>
+</tr>
+
+<tr>
+<th>Risk Level</th>
+<td>{{ result.risk }}</td>
+</tr>
+
+<tr>
+<th>Status</th>
+<td>{{ result.status }}</td>
+</tr>
+
+</table>
+
+{% endif %}
+
+</div>
+
+</body>
+
+</html>

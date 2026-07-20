@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header style="background:#003366;color:white;padding:20px;text-align:center;">
+    <h1>Cyber Crime Investigation System</h1>
+    <h2>Cyber Crime Wing</h2>
+</header>
+
+<nav>
+<a href="/">Home</a>
+<a href="/about">About</a>
+<a href="/complaint">Complaint</a>
+<a href="/dashboard">Dashboard</a>
+<a href="/search">Search</a>
+<a href="/cdr">CDR Analysis</a>
+<a href="/contact">Contact</a>
+<a href="/transaction">Transaction Analysis</a>
+<a href="/ip">IP Analysis</a>
+<a href="/logout">Logout</a>
+
+</nav>
+
+<div class="container">
+
+<h1>Complaint Dashboard</h1>
+<div class="cards">
+
+<div class="card">
+<h2>Total Cases</h2>
+<h1>{{ total }}</h1>
+</div>
+
+<div class="card">
+<h2>Pending</h2>
+<h1>{{ pending }}</h1>
+</div>
+
+<div class="card">
+<h2>Investigating</h2>
+<h1>{{ investigating }}</h1>
+</div>
+
+<div class="card">
+<h2>Closed</h2>
+<h1>{{ closed }}</h1>
+</div>
+
+</div>
+
+</div>
+
+<h2>Total Complaints : {{ total }}</h2>
+
+<h3>OTP Fraud : {{ otp }}</h3>
+
+<h3>UPI Fraud : {{ upi }}</h3>
+
+<h3>QR Code Scam : {{ qr }}</h3>
+
+<h3>Fastag KYC Scam : {{ fastag }}</h3>
+
+<hr>
+
+<table border="1" cellpadding="10" width="100%">
+
+<tr>
+
+<th>ID</th>
+<th>Name</th>
+<th>Mobile</th>
+<th>Complaint Type</th>
+<th>Description</th>
+<th>Action</th>
+
+</tr>
+
+{% for complaint in complaints %}
+
+<tr>
+
+<td>{{ complaint.id }}</td>
+
+<td>{{ complaint.name }}</td>
+
+<td>{{ complaint.mobile }}</td>
+
+<td>{{ complaint.complaint_type }}</td>
+
+<td>{{ complaint.description }}</td>
+
+<td>
+
+
+<a href="/report/{{ complaint.id }}">Report</a> |
+
+<a href="/delete/{{ complaint.id }}">Delete</a>
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Complaint</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Search Complaint</h1>
+
+<form method="POST">
+
+<label>Enter Mobile Number</label><br><br>
+
+<input type="text" name="mobile" required>
+
+<br><br>
+
+<button type="submit">Search</button>
+
+</form>
+
+<br>
+
+{% if complaints %}
+
+<table border="1" cellpadding="10">
+
+<table>
+
+<tr>
+
+<th>ID</th>
+
+<th>Name</th>
+
+<th>Mobile</th>
+
+<th>Fraud Type</th>
+
+<th>Status</th>
+
+<th>Action</th>
+
+</tr>
+
+{% for complaint in complaints %}
+
+<tr>
+
+<td>{{ complaint.id }}</td>
+
+<td>{{ complaint.name }}</td>
+
+<td>{{ complaint.mobile }}</td>
+
+<td>{{ complaint.complaint_type }}</td>
+
+<td>{{ complaint.status }}</td>
+
+<td>
+
+<a href="/case/{{ complaint.id }}">View</a> |
+
+<a href="/update_status/{{ complaint.id }}">Status</a> |
+
+<a href="/report/{{ complaint.id }}">Report</a> |
+
+<a href="/delete/{{ complaint.id }}">Delete</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Investigation Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<header style="background:#003366;color:white;padding:15px;text-align:center;">
+<h2>Government of India</h2>
+<h1>Cyber Crime Investigation Report</h1>
+</header>
+
+<div class="container">
+
+<h2>Case Report</h2>
+
+<table border="1" cellpadding="10">
+
+<tr>
+<th>Complaint ID</th>
+<td>{{ complaint.id }}</td>
+</tr>
+
+<tr>
+<th>Victim Name</th>
+<td>{{ complaint.name }}</td>
+</tr>
+
+<tr>
+<th>Mobile Number</th>
+<td>{{ complaint.mobile }}</td>
+</tr>
+
+<tr>
+<th>Complaint Type</th>
+<td>{{ complaint.complaint_type }}</td>
+</tr>
+
+<tr>
+<th>Description</th>
+<td>{{ complaint.description }}</td>
+</tr>
+
+<tr>
+<th>Status</th>
+<td>{{ complaint.status }}</td>
+</tr>
+
+</table>
+
+<br>
+
+<h3>Investigation Summary</h3>
+
+<p>
+This cyber crime complaint has been registered and verified.
+The available evidence has been reviewed and the investigation
+is currently in progress according to Cyber Crime Wing procedures.
+</p>
+
+</div>
+
+</body>
+</html>

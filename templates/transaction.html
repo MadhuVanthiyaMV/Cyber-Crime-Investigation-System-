@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Transaction Analysis</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<h1>Bank Transaction Analysis</h1>
+
+<form method="POST">
+
+<label>Transaction ID</label>
+
+<input type="text" name="transaction" required>
+
+<br><br>
+
+<button type="submit">Analyze Transaction</button>
+
+</form>
+
+{% if result %}
+
+<h2>Transaction Details</h2>
+
+<table border="1" cellpadding="10">
+
+<tr>
+<th>Transaction ID</th>
+<td>{{ result.id }}</td>
+</tr>
+
+<tr>
+<th>Amount</th>
+<td>{{ result.amount }}</td>
+</tr>
+
+<tr>
+<th>Bank</th>
+<td>{{ result.bank }}</td>
+</tr>
+
+<tr>
+<th>Status</th>
+<td>{{ result.status }}</td>
+</tr>
+
+<tr>
+<th>Risk Level</th>
+<td>{{ result.risk }}</td>
+</tr>
+
+</table>
+
+{% endif %}
+
+</body>
+
+</html>

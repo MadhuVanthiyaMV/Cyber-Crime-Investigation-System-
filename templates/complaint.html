@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register Complaint</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+<a href="/">Home</a>
+<a href="/about">About</a>
+<a href="/complaint">Complaint</a>
+<a href="/dashboard">Dashboard</a>
+<a href="/search">Search</a>
+<a href="/cdr">CDR Analysis</a>
+<a href="/contact">Contact</a>
+<a href="/transaction">Transaction Analysis</a>
+<a href="/ip">IP Analysis</a>
+<a href="/logout">Logout</a>
+
+</nav> 
+
+<div class="container">
+
+<h1>Cyber Crime Complaint Registration</h1>
+
+<form method="POST">
+
+<label>Victim Name</label><br>
+<input type="text" name="name"><br><br>
+
+<label>Mobile Number</label><br>
+<input type="text" name="mobile"><br><br>
+
+<label>Email Address</label><br>
+<input type="email" name="email"><br><br>
+
+<label>Aadhaar Number</label><br>
+<input type="text" name="aadhaar"><br><br>
+
+<label>Date of Complaint</label><br>
+<input type="date" name="date"><br><br>
+
+<label>Status</label><br>
+
+<select name="status">
+    <option>Pending</option>
+    <option>Under Investigation</option>
+    <option>Resolved</option>
+</select><br><br>
+
+<label>Complaint Type</label><br>
+<select name="type">
+    <option>OTP Fraud</option>
+    <option>UPI Fraud</option>
+    <option>Instagram Fraud</option>
+    <option>Facebook Fraud</option>
+    <option>WhatsApp Scam</option>
+    <option>Cyber Bullying</option>
+</select><br><br>
+
+
+<label>Amount Lost (₹)</label><br>
+<input type="number" name="amount"><br><br>
+
+
+
+<label>Complaint Description</label><br>
+<textarea name="description" rows="5" cols="40"></textarea><br><br>
+
+<button type="submit">Submit Complaint</button>
+
+<label>Upload Evidence</label><br>
+
+<input type="file" name="evidence">
+
+<br><br>
+
+<form method="POST" enctype="multipart/form-data">
+
+</div>
+
+</body>
+</html>

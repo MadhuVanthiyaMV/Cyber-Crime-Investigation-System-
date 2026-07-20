@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>CDR Analysis</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav>
+
+<a href="/">Home</a>
+<a href="/about">About</a>
+<a href="/complaint">Complaint</a>
+<a href="/dashboard">Dashboard</a>
+<a href="/search">Search</a>
+<a href="/cdr">CDR Analysis</a>
+<a href="/contact">Contact</a>
+<a href="/transaction">Transaction Analysis</a>
+<a href="/ip">IP Analysis</a>
+<a href="/logout">Logout</a>
+
+</nav>
+
+<div class="container">
+
+<h1>Call Detail Record Analysis</h1>
+
+<form method="POST">
+
+<label>Mobile Number</label>
+
+<input type="text" name="mobile" required>
+
+<br><br>
+
+<button type="submit">Analyze</button>
+
+</form>
+
+<br>
+
+{% if records %}
+
+<table border="1" cellpadding="10">
+
+<tr>
+
+<th>Number</th>
+<th>Date</th>
+<th>Time</th>
+<th>Duration</th>
+<th>Call Type</th>
+
+</tr>
+
+{% for row in records %}
+
+<tr>
+
+<td>{{ row.number }}</td>
+<td>{{ row.date }}</td>
+<td>{{ row.time }}</td>
+<td>{{ row.duration }}</td>
+<td>{{ row.type }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endif %}
+
+</div>
+
+</body>
+</html>
